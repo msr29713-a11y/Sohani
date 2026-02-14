@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            z-index: 10;
+            width: 85%;
+            max-width: 350px;
+        }
+        h1 { color: #d63384; font-size: 20px; margin-bottom: 15px; }
+        
+        .image-box {
+            width: 100%;
+            height: 220px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .image-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        .buttons { position: relative; height: 60px; display: flex; justify-content: center; align-items: center; gap: 15px; }
+        button { padding: 12px 25px; font-size: 16px; font-weight: bold; cursor: pointer; border: none; border-radius: 50px; transition: 0.3s; }
+        
+        #yesBtn { background-color: #ff4d6d; color: white; z-index: 5; }
+        #noBtn { background-color: #888; color: white; position: fixed; z-index: 1000; }
+        
+        /* ভেসে উঠা এনিমেশন */
+        .flying-item {
+            position: absolute;
+            pointer-events: none;
+            animation: moveUp 4s linear forwards;
+            bottom: -50px;
+            white-space: nowrap;
+        }
+        @keyframes moveUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="loveSong" src="https://ltd-chocolate-ksijtpgzc0.edgeone.app/vellake.mp3" loop></audio>
+
+    <div class="container">
+        <h1 id="question"> ওই সোহানী, ময়না আমার, Do You Love me ☺️? ❤️</h1>
+        <div class="image-box">
+            <img id="mainImage" src="https://i.ibb.co.com/MDcR292y/cartoon-illustration-boy-proposing-girl-propose-day-194552-2325.jpg">
+        </div>
+        <div class="buttons">
+            <button id="yesBtn"> হ্যা😙</button>
+            <button id="noBtn">না 😢</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainImage = document.getElementById('mainImage');
+        const question = document.getElementById('question');
+        const audio = document.getElementById('loveSong');
+
+        // না বাটনটি পুরো স্ক্রিনে দৌড়াবে
+        function moveNoButton(e) {
+            if(e.type === 'touchstart') e.preventDefault();
+            const padding = 50;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            const randomX = Math.max(padding, Math.random() * maxX);
+            const randomY = Math.max(padding, Math.random() * maxY);
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton);
+
+        // হ্যাঁ বাটনে ক্লিক করলে সেলিব্রেশন
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "i love you too ময়না আমার, হানী আমার,আমার জীবনের শেষ টুকু দিয়ে এভাবেই তেমাকে ভালোবেসে যাবো!🥰✨";
+            
+            // হ্যাঁ চাপলে আপনার দেওয়া দ্বিতীয় ছবিটি আসবে
+            mainImage.src = "https://i.ibb.co.com/MXZ25Gp/Screenshot-20260214-114826-Photos.jpg";
+            
+            noBtn.style.display = 'none';
+            audio.play().catch(e => console.log("Audio error:", e));
+            startCelebration();
+        });
+
+        function startCelebration() {
+            // চুমু, হার্ট, বউ এবং 'সোহানী আমার'
+            const items = ['😘', '💋', '❤️', 'বউ', 'সোহানী আমার', '❤️', '💋'];
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.classList.add('flying-item');
+                const content = items[Math.floor(Math.random() * items.length)];
+                item.innerHTML = content;
+                
+                if(content === 'বউ' || content === 'সোহানী আমার') {
+                    item.style.color = '#d63384';
+                    item.style.fontWeight = 'bold';
+                    item.style.fontSize = '24px';
+                } else {
+                    item.style.fontSize = '30px';
+                }
+                
+                item.style.left = Math.random() * 90 + 'vw';
+                item.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                document.body.appendChild(item);
+                setTimeout(() => item.remove(), 4000);
+            }, 250);
+        }
+    </script>
+</body>
+</html>
